@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iOS 工具热榜</title><style>
+body{font-family:-apple-system,system-ui,sans-serif;margin:0;background:#0f1115;color:#e8eaf0}
+header{padding:28px 20px 8px;max-width:860px;margin:auto}h1{margin:0;font-size:28px}.sub{color:#9aa3b2;margin-top:6px}
+main{max-width:860px;margin:auto;padding:16px 20px 40px}.card{background:#171b23;border:1px solid #262c38;border-radius:14px;padding:16px;margin:12px 0}
+.card a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}.ver{color:#ff5a5a;font-weight:700;margin-left:8px}
+.note{color:#aeb6c4;line-height:1.55;margin-top:8px;font-size:14px}.rank{color:#ffb020;font-weight:800;margin-right:10px}
+</style></head><body><header><h1>🔥 iOS 工具热榜</h1><div class="sub" id="meta">加载中…</div></header><main id="list"></main>
+<script>
+fetch('data.json').then(r=>r.json()).then(d=>{
+ document.getElementById('meta').textContent=`监控 ${d.count} 个工具 · 更新于 ${new Date(d.updated_at).toLocaleString('zh-CN')}`;
+ document.getElementById('list').innerHTML=d.items.map((it,i)=>`<div class="card"><span class="rank">#${i+1}</span>${it.url?`<a href="${it.url}">${it.name}</a>`:it.name}<span class="ver">${it.version||''}</span>${it.note?`<div class="note">${it.note}</div>`:''}</div>`).join('');
+}).catch(()=>document.getElementById('meta').textContent='数据加载失败');
+</script></body></html>
